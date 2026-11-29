@@ -1,0 +1,7 @@
+{"DistributionConfig": {
+  "CacheBehaviors": {"Quantity": 1, "Items": [{
+    "PathPattern": "/images/*", "TargetOriginId": "example-bucket.s3.us-east-1.amazonaws.com",
+    "ForwardedValues": {"QueryString": false, "Cookies": {"Forward": "none"}},
+    "MinTTL": 0, "DefaultTTL": 600, "MaxTTL": 120}]},
+  "DefaultCacheBehavior": {"TargetOriginId": "example-bucket.s3.us-east-1.amazonaws.com",
+                           "CachePolicyId": "658327ea-f89d-4fab-a63d-7e88639e58f6"}}}

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.omc/
+.ruff_cache/
+.pytest_cache/
+.impeccable/
+.private-terms

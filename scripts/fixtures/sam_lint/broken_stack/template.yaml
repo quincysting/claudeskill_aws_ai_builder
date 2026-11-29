@@ -1,0 +1,76 @@
+# A notification stack with the defects sam_lint.py looks for. Not deployable as is; for the tests only.
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Globals:
+  Function:
+    Runtime: python3.12
+    Handler: app.lambda_handler
+    Timeout: 30
+Resources:
+  NoticeApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: dev
+      DefinitionBody:
+        openapi: "3.0.1"
+        paths:
+          /notice:
+            post:
+              x-amazon-apigateway-integration:
+                type: aws
+                httpMethod: POST
+                credentials: !GetAtt ApiQueueRole.Arn
+                uri: !Sub "arn:aws:apigateway:${AWS::Region}:sqs:path/${AWS::AccountId}/${NoticeQueue.QueueName}"
+                requestParameters:
+                  integration.request.header.Content-Type: "'application/x-www-form-urlencoded'"
+                requestTemplates:
+                  application/json: "Action=SendMessage&MessageBody=$input.body"
+                responses:
+                  default:
+                    statusCode: "200"
+  ApiQueueRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: {Service: apigateway.amazonaws.com}
+            Action: sts:AssumeRole
+  NoticeQueue:
+    Type: AWS::SQS::Queue
+  ReviewTopic:
+    Type: AWS::SNS::Topic
+  StarterFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/starter
+      Environment:
+        Variables:
+          SM_ARN: !Ref NotifyStateMachine
+      Events:
+        Queue:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt NoticeQueue.Arn
+            BatchSize: 10
+  ScoreFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/score
+  SendFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/send
+      Environment:
+        Variables:
+          SENDER: notices@example.com
+          CALLER_ID: "+15555550100"
+  NotifyStateMachine:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      DefinitionUri: statemachine/notify.json
+      DefinitionSubstitutions:
+        ScoreFunctionArn: !GetAtt ScoreFunction.Arn
+        SendFunctionArn: !GetAtt SendFunction.Arn
+        ReviewTopicArn: !Ref ReviewTopic

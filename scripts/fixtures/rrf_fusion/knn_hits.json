@@ -1,0 +1,14 @@
+[
+  {
+    "chunk_id": "faq-03",
+    "text": "Passwords expire after 90 days."
+  },
+  {
+    "chunk_id": "faq-77",
+    "text": "Enable MFA in account settings."
+  },
+  {
+    "chunk_id": "faq-12",
+    "text": "Reset a password from the sign-in page."
+  }
+]

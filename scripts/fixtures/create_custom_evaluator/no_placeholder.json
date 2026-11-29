@@ -1,0 +1,29 @@
+{
+  "llmAsAJudge": {
+    "modelConfig": {
+      "bedrockEvaluatorModelConfig": {
+        "modelId": "us.amazon.nova-2-lite-v1:0"
+      }
+    },
+    "instructions": "Rate the reply.",
+    "ratingScale": {
+      "numerical": [
+        {
+          "value": 0,
+          "label": "Not Concise",
+          "definition": "Padding, lists or extras."
+        },
+        {
+          "value": 0.5,
+          "label": "Partially Concise",
+          "definition": "Some padding."
+        },
+        {
+          "value": 1,
+          "label": "Concise",
+          "definition": "One to three short sentences."
+        }
+      ]
+    }
+  }
+}

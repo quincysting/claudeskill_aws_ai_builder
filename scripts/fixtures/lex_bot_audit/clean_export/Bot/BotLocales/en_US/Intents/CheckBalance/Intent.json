@@ -1,0 +1,16 @@
+{
+ "name": "CheckBalance",
+ "sampleUtterances": [
+  {
+   "utterance": "check my balance"
+  }
+ ],
+ "inputContexts": [
+  {
+   "name": "ctxVerified"
+  }
+ ],
+ "fulfillmentCodeHook": {
+  "enabled": true
+ }
+}

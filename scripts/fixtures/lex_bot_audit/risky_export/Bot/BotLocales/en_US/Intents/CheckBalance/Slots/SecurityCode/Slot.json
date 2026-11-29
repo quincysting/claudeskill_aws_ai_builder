@@ -1,0 +1,7 @@
+{
+ "name": "SecurityCode",
+ "slotTypeName": "SecurityCode",
+ "obfuscationSetting": {
+  "obfuscationSettingType": "None"
+ }
+}

@@ -1,0 +1,14 @@
+{
+  "WebACL": {
+    "Name": "example-acl",
+    "DefaultAction": {"Allow": {}},
+    "Rules": [
+      {"Name": "AWS-AWSManagedRulesSQLiRuleSet", "Priority": 0, "OverrideAction": {"None": {}},
+       "Statement": {"ManagedRuleGroupStatement": {"VendorName": "AWS", "Name": "AWSManagedRulesSQLiRuleSet"}},
+       "VisibilityConfig": {"SampledRequestsEnabled": true, "CloudWatchMetricsEnabled": true, "MetricName": "sqli"}},
+      {"Name": "AWS-AWSManagedRulesAmazonIpReputationList", "Priority": 1, "OverrideAction": {"None": {}},
+       "Statement": {"ManagedRuleGroupStatement": {"VendorName": "AWS", "Name": "AWSManagedRulesAmazonIpReputationList"}},
+       "VisibilityConfig": {"SampledRequestsEnabled": true, "CloudWatchMetricsEnabled": true, "MetricName": "iprep"}}
+    ]
+  }
+}

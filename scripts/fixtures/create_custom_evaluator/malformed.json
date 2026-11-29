@@ -1,0 +1,14 @@
+{
+  "llmAsAJudge": {
+    "modelConfig": {
+      "bedrockEvaluatorModelConfig": {
+        "modelId": "us.amazon.nova-2-lite-v1:0"
+      }
+    },
+    "instructions": "{context}\n{assistant_turn}",
+    "ratingScale": [
+      0,
+      1
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "_comment": "Example Lake Formation spec: an import role, analysts limited by column, managers on all columns, a director who can re-grant. Replace 111122223333 with your account ID.",
+  "grants": [
+    {"principal": "arn:aws:iam::111122223333:role/LakeImportRole", "database": "finance-db",
+     "permissions": ["CREATE_TABLE"]},
+    {"principal": "arn:aws:iam::111122223333:role/Analysts", "database": "finance-db",
+     "table": "loans", "permissions": ["SELECT"],
+     "columns": ["name", "address", "emailaddress", "phonenumber", "incomeamount", "loantype"]},
+    {"principal": "arn:aws:iam::111122223333:role/Managers", "database": "finance-db",
+     "table": "loans", "permissions": ["SELECT"]},
+    {"principal": "arn:aws:iam::111122223333:role/Director", "database": "finance-db",
+     "table": "loans", "permissions": ["SELECT"], "grantable": ["SELECT"]},
+    {"principal": "arn:aws:iam::111122223333:role/Director", "database": "finance-db",
+     "table": "deposits", "permissions": ["SELECT"], "grantable": ["SELECT"]},
+    {"principal": "arn:aws:iam::111122223333:role/Analysts", "database": "finance-db",
+     "table": "deposits", "permissions": ["SELECT"]}
+  ],
+  "sensitive_columns": {
+    "finance-db.loans": ["accountnum", "loanapproval", "loanamount"]
+  }
+}

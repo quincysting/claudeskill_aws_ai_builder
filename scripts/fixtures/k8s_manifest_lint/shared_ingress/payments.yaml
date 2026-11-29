@@ -1,0 +1,34 @@
+# Defines the same Ingress again with only /payments: applying it last drops /orders.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: payments-app, namespace: shop}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: payments-app}}
+  template:
+    metadata: {labels: {app: payments-app}}
+    spec:
+      containers:
+      - name: payments
+        image: 111122223333.dkr.ecr.us-east-1.amazonaws.com/payments:latest
+        ports: [{containerPort: 80}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: payments, namespace: shop}
+spec:
+  selector: {app: payments-app}
+  ports: [{port: 80, targetPort: 80}]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: shop-ingress
+  namespace: shop
+  annotations: {alb.ingress.kubernetes.io/target-type: ip}
+spec:
+  ingressClassName: alb
+  rules:
+  - http:
+      paths:
+      - {path: /payments, pathType: Prefix, backend: {service: {name: payments, port: {number: 80}}}}

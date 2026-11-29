@@ -1,0 +1,5 @@
+{"Items": [
+  {"uuid": {"S": "100-000-0000"}, "end_date": {"S": "null"}, "score": {"S": "300"}},
+  {"uuid": {"S": "200-000-0000"}, "end_date": {"S": "null"}, "score": {"S": "650"}},
+  {"uuid": {"S": "300-000-0000"}, "end_date": {"S": "null"}, "score": {"S": "850"}}
+], "Count": 3, "ScannedCount": 3}

@@ -1,0 +1,3 @@
+{"Table": {"TableName": "example_scores",
+  "KeySchema": [{"AttributeName": "uuid", "KeyType": "HASH"}, {"AttributeName": "end_date", "KeyType": "RANGE"}],
+  "AttributeDefinitions": [{"AttributeName": "uuid", "AttributeType": "S"}, {"AttributeName": "end_date", "AttributeType": "S"}]}}

@@ -1,0 +1,23 @@
+{
+  "jobDefinitionName": "grid-pricing",
+  "type": "container",
+  "containerProperties": {
+    "image": "111122223333.dkr.ecr.us-east-1.amazonaws.com/grid:1.0",
+    "command": [
+      "run-job.sh",
+      "Ref::InputFile",
+      "Ref::BucketName",
+      "Ref::OutputFolder"
+    ],
+    "resourceRequirements": [
+      {
+        "type": "VCPU",
+        "value": "1"
+      },
+      {
+        "type": "MEMORY",
+        "value": "2048"
+      }
+    ]
+  }
+}

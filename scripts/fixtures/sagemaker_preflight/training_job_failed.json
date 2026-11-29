@@ -1,0 +1,13 @@
+{
+  "TrainingJobName": "example-finetune",
+  "TrainingJobStatus": "Failed",
+  "HyperParameters": {
+    "epochs": "0",
+    "learning_rate": "10.0",
+    "sagemaker_program": "\"train.py\""
+  },
+  "AlgorithmSpecification": {
+    "TrainingImage": "111122223333.dkr.ecr.us-east-1.amazonaws.com/example-train:1.0",
+    "TrainingInputMode": "File"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "ModelName": "example-llm",
+  "PrimaryContainer": {
+    "Image": "111122223333.dkr.ecr.us-east-1.amazonaws.com/huggingface-pytorch-tgi-inference:2.1-gpu",
+    "Mode": "SingleModel",
+    "Environment": {
+      "HF_MODEL_ID": "example-org/example-7b-instruct",
+      "SM_NUM_GPUS": "0",
+      "MAX_INPUT_LENGTH": "2048",
+      "MAX_TOTAL_TOKENS": "1024"
+    }
+  },
+  "ExecutionRoleArn": "arn:aws:iam::111122223333:role/example-sagemaker-role",
+  "CreationTime": "2026-01-01T00:00:00+00:00",
+  "ModelArn": "arn:aws:sagemaker:us-east-1:111122223333:model/example-llm",
+  "EnableNetworkIsolation": false
+}

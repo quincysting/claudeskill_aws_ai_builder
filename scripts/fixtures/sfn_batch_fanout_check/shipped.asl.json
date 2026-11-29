@@ -1,0 +1,40 @@
+{
+  "StartAt": "Split input",
+  "TimeoutSeconds": 3600,
+  "States": {
+    "Split input": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:111122223333:function:split-input",
+      "Parameters": {
+        "bucket.$": "$.bucket_name",
+        "key.$": "$.input_file"
+      },
+      "ResultPath": "$.chunks",
+      "Next": "Fan out jobs"
+    },
+    "Fan out jobs": {
+      "Type": "Map",
+      "ItemsPath": "$.chunks",
+      "MaxConcurrency": 3,
+      "End": true,
+      "Parameters": {
+        "ChunkKey.$": "$$.Map.Item.Value"
+      },
+      "Iterator": {
+        "StartAt": "Submit job",
+        "States": {
+          "Submit job": {
+            "Type": "Task",
+            "Resource": "arn:aws:states:::batch:submitJob.sync",
+            "End": true,
+            "Parameters": {
+              "JobName": "grid-chunk",
+              "JobQueue": "<JOB_QUEUE_ARN>",
+              "JobDefinition": "<JOB_DEFINITION_ARN>"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "a1b2c3d4e5",
+  "name": "example-accounts-api",
+  "rootResourceId": "root0example",
+  "apiKeySource": "HEADER",
+  "endpointConfiguration": {"types": ["REGIONAL"]},
+  "securityPolicy": "TLS_1_0",
+  "disableExecuteApiEndpoint": false
+}

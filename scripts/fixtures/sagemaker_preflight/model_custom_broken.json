@@ -1,0 +1,15 @@
+{
+  "ModelName": "example-classifier",
+  "PrimaryContainer": {
+    "Image": "111122223333.dkr.ecr.us-east-1.amazonaws.com/example-repo:v1.0-beta",
+    "Mode": "SingleModel",
+    "Environment": {
+      "MODEL_SERVER_WORKERS": "0",
+      "LOG_LEVEL": ""
+    }
+  },
+  "ExecutionRoleArn": "arn:aws:iam::111122223333:role/example-sagemaker-role",
+  "CreationTime": "2026-01-01T00:00:00+00:00",
+  "ModelArn": "arn:aws:sagemaker:us-east-1:111122223333:model/example-classifier",
+  "EnableNetworkIsolation": false
+}

@@ -1,0 +1,2 @@
+{"rules": {"example-bucket": [{"id": "enrich_json", "target": "enrich", "suffix": ".json"}]},
+ "writes": {"enrich": [["example-bucket", "out/enriched.json"]]}}

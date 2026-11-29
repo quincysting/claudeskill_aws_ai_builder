@@ -1,0 +1,7 @@
+{
+ "name": "CardNumber",
+ "slotTypeName": "CardNumber",
+ "obfuscationSetting": {
+  "obfuscationSettingType": "DefaultObfuscation"
+ }
+}

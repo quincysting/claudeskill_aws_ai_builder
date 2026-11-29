@@ -1,0 +1,12 @@
+{
+  "Rules": [
+    {
+      "ID": "delete_after_7_days",
+      "Status": "Enabled",
+      "Filter": {},
+      "Expiration": {
+        "Days": 7
+      }
+    }
+  ]
+}

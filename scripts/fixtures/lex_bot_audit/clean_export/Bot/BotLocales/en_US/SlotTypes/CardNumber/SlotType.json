@@ -1,0 +1,8 @@
+{
+ "name": "CardNumber",
+ "valueSelectionSetting": {
+  "regexFilter": {
+   "pattern": "[0-9]{15,16}"
+  }
+ }
+}

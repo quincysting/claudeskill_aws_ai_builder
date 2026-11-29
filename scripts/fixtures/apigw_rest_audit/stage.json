@@ -1,0 +1,11 @@
+{
+  "deploymentId": "dep0example",
+  "stageName": "v1",
+  "cacheClusterEnabled": false,
+  "cacheClusterStatus": "NOT_AVAILABLE",
+  "methodSettings": {},
+  "tracingEnabled": false,
+  "webAclArn": "arn:aws:wafv2:us-east-1:111122223333:regional/webacl/example-acl/abcd1234-ab12-cd34-ef56-abcdefabcdef",
+  "createdDate": "2026-01-01T00:00:00+00:00",
+  "lastUpdatedDate": "2026-01-01T00:00:00+00:00"
+}

@@ -1,0 +1,58 @@
+{
+ "ClusterInfo": {
+  "ClusterName": "example-cluster",
+  "ClusterType": "PROVISIONED",
+  "State": "ACTIVE",
+  "Provisioned": {
+   "NumberOfBrokerNodes": 2,
+   "StorageMode": "LOCAL",
+   "BrokerNodeGroupInfo": {
+    "InstanceType": "kafka.m7g.large",
+    "ClientSubnets": [
+     "subnet-0example0",
+     "subnet-0example1"
+    ],
+    "ConnectivityInfo": {
+     "PublicAccess": {
+      "Type": "DISABLED"
+     }
+    }
+   },
+   "ClientAuthentication": {
+    "Sasl": {
+     "Iam": {
+      "Enabled": false
+     },
+     "Scram": {
+      "Enabled": false
+     }
+    },
+    "Tls": {
+     "Enabled": false
+    },
+    "Unauthenticated": {
+     "Enabled": true
+    }
+   },
+   "EncryptionInfo": {
+    "EncryptionInTransit": {
+     "ClientBroker": "PLAINTEXT",
+     "InCluster": true
+    }
+   },
+   "LoggingInfo": {
+    "BrokerLogs": {
+     "CloudWatchLogs": {
+      "Enabled": false
+     },
+     "S3": {
+      "Enabled": false
+     }
+    }
+   },
+   "CurrentBrokerSoftwareInfo": {
+    "KafkaVersion": "3.6.0"
+   }
+  }
+ }
+}

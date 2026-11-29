@@ -1,0 +1,56 @@
+# The same shape as broken_stack with the defects fixed. For the tests only.
+Transform: AWS::Serverless-2016-10-31
+Globals:
+  Function:
+    Runtime: python3.12
+    Handler: app.lambda_handler
+Resources:
+  NoticeApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: dev
+      Auth: {DefaultAuthorizer: UserPool, Authorizers: {UserPool: {UserPoolArn: !GetAtt Pool.Arn}}}
+      DefinitionBody:
+        paths:
+          /notice:
+            post:
+              x-amazon-apigateway-integration:
+                type: aws
+                uri: !Sub "arn:aws:apigateway:${AWS::Region}:sqs:path/${AWS::AccountId}/${NoticeQueue.QueueName}"
+                requestTemplates:
+                  application/json: "Action=SendMessage&MessageBody=$util.urlEncode($input.body)"
+                responses:
+                  '4\d{2}': {statusCode: "400"}
+                  default: {statusCode: "200"}
+  Pool:
+    Type: AWS::Cognito::UserPool
+  NoticeQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      RedrivePolicy: {deadLetterTargetArn: !GetAtt NoticeDlq.Arn, maxReceiveCount: 5}
+  NoticeDlq:
+    Type: AWS::SQS::Queue
+  ReviewTopic:
+    Type: AWS::SNS::Topic
+  ReviewSubscription:
+    Type: AWS::SNS::Subscription
+    Properties: {TopicArn: !Ref ReviewTopic, Protocol: email, Endpoint: reviewers@example.com}
+  StarterFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: fn
+      Environment: {Variables: {SM_ARN: !Ref NotifyStateMachine}}
+      Events: {Queue: {Type: SQS, Properties: {Queue: !GetAtt NoticeQueue.Arn, BatchSize: 10}}}
+  NotifyStateMachine:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Definition:
+        StartAt: Publish
+        States:
+          Publish:
+            Type: Task
+            Resource: arn:aws:states:::sns:publish
+            Parameters: {TopicArn: !Ref ReviewTopic, Message.$: $.text}
+            Catch: [{ErrorEquals: [States.ALL], Next: Failed}]
+            End: true
+          Failed: {Type: Fail}

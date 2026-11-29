@@ -1,0 +1,22 @@
+{
+  "llmAsAJudge": {
+    "modelConfig": {
+      "bedrockEvaluatorModelConfig": {
+        "modelId": "us.amazon.nova-2-lite-v1:0"
+      }
+    },
+    "instructions": "Does the reply say the same thing as the reference?\n{context}\n{assistant_turn}\nReference: {expected_response}",
+    "ratingScale": {
+      "categorical": [
+        {
+          "label": "Match",
+          "definition": "Same facts as the reference."
+        },
+        {
+          "label": "Mismatch",
+          "definition": "Missing or contradicts a fact."
+        }
+      ]
+    }
+  }
+}

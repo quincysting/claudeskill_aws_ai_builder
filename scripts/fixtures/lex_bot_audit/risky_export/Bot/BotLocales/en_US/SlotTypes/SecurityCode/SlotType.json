@@ -1,0 +1,8 @@
+{
+ "name": "SecurityCode",
+ "valueSelectionSetting": {
+  "regexFilter": {
+   "pattern": "^[0-9]{3}$"
+  }
+ }
+}

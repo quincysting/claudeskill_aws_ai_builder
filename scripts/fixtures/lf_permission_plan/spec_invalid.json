@@ -1,0 +1,12 @@
+{
+ "grants": [
+  {
+   "principal": "IAM_ALLOWED_PRINCIPALS",
+   "database": "finance-db",
+   "table": "loans",
+   "permissions": [
+    "SELECT"
+   ]
+  }
+ ]
+}

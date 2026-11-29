@@ -1,0 +1,16 @@
+{
+  "Subnets": [
+    {
+      "SubnetId": "subnet-pub",
+      "VpcId": "vpc-1"
+    },
+    {
+      "SubnetId": "subnet-priv",
+      "VpcId": "vpc-1"
+    },
+    {
+      "SubnetId": "subnet-main",
+      "VpcId": "vpc-1"
+    }
+  ]
+}

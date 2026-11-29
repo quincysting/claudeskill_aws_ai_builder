@@ -1,0 +1,12 @@
+{
+ "name": "CheckBalance",
+ "sampleUtterances": [
+  {
+   "utterance": "check my balance"
+  }
+ ],
+ "inputContexts": [],
+ "fulfillmentCodeHook": {
+  "enabled": true
+ }
+}

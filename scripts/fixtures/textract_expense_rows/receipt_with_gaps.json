@@ -1,0 +1,116 @@
+{
+ "ExpenseDocuments": [
+  {
+   "SummaryFields": [
+    {
+     "Type": {
+      "Text": "VENDOR_NAME",
+      "Confidence": 99.0
+     },
+     "ValueDetection": {
+      "Text": "Example Market",
+      "Confidence": 99.0
+     }
+    }
+   ],
+   "LineItemGroups": [
+    {
+     "LineItems": [
+      {
+       "LineItemExpenseFields": [
+        {
+         "Type": {
+          "Text": "ITEM",
+          "Confidence": 99.0
+         },
+         "ValueDetection": {
+          "Text": "Bread",
+          "Confidence": 99.0
+         }
+        }
+       ]
+      },
+      {
+       "LineItemExpenseFields": [
+        {
+         "Type": {
+          "Text": "ITEM",
+          "Confidence": 99.0
+         },
+         "ValueDetection": {
+          "Text": "Milk",
+          "Confidence": 99.0
+         }
+        },
+        {
+         "Type": {
+          "Text": "PRICE",
+          "Confidence": 99.0
+         },
+         "ValueDetection": {
+          "Text": "$2.00",
+          "Confidence": 99.0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "SummaryFields": [
+    {
+     "Type": {
+      "Text": "VENDOR_NAME",
+      "Confidence": 99.0
+     },
+     "ValueDetection": {
+      "Text": "Example Kiosk",
+      "Confidence": 99.0
+     }
+    },
+    {
+     "Type": {
+      "Text": "TOTAL",
+      "Confidence": 99.0
+     },
+     "ValueDetection": {
+      "Text": "$3.00",
+      "Confidence": 99.0
+     }
+    }
+   ],
+   "LineItemGroups": [
+    {
+     "LineItems": [
+      {
+       "LineItemExpenseFields": [
+        {
+         "Type": {
+          "Text": "ITEM",
+          "Confidence": 99.0
+         },
+         "ValueDetection": {
+          "Text": "Tea",
+          "Confidence": 99.0
+         }
+        },
+        {
+         "Type": {
+          "Text": "PRICE",
+          "Confidence": 99.0
+         },
+         "ValueDetection": {
+          "Text": "$3.00",
+          "Confidence": 99.0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

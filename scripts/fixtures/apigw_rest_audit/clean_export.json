@@ -1,0 +1,20 @@
+{
+  "openapi": "3.0.1",
+  "info": {"title": "example-clean-api", "version": "1"},
+  "paths": {
+    "/items/{id}": {
+      "get": {
+        "security": [{"sigv4": []}],
+        "x-amazon-apigateway-integration": {
+          "type": "aws_proxy", "httpMethod": "POST",
+          "uri": "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:111122223333:function:ReadFunction/invocations"
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "sigv4": {"type": "apiKey", "name": "Authorization", "in": "header", "x-amazon-apigateway-authtype": "awsSigv4"}
+    }
+  }
+}

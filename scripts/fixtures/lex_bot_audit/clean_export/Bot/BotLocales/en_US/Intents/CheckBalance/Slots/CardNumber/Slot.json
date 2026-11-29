@@ -1,0 +1,16 @@
+{
+ "name": "CardNumber",
+ "slotTypeName": "CardNumber",
+ "obfuscationSetting": {
+  "obfuscationSettingType": "DefaultObfuscation"
+ },
+ "valueElicitationSetting": {
+  "defaultValueSpecification": {
+   "defaultValueList": [
+    {
+     "defaultValue": "#ctxVerified.CardNumber"
+    }
+   ]
+  }
+ }
+}

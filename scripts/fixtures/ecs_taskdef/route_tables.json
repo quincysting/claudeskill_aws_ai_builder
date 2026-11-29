@@ -1,0 +1,45 @@
+{
+  "RouteTables": [
+    {
+      "VpcId": "vpc-1",
+      "Associations": [
+        {
+          "SubnetId": "subnet-pub"
+        }
+      ],
+      "Routes": [
+        {
+          "DestinationCidrBlock": "0.0.0.0/0",
+          "GatewayId": "igw-1"
+        }
+      ]
+    },
+    {
+      "VpcId": "vpc-1",
+      "Associations": [
+        {
+          "SubnetId": "subnet-priv"
+        }
+      ],
+      "Routes": [
+        {
+          "DestinationCidrBlock": "0.0.0.0/0",
+          "NatGatewayId": "nat-1"
+        }
+      ]
+    },
+    {
+      "VpcId": "vpc-1",
+      "Associations": [
+        {
+          "Main": true
+        }
+      ],
+      "Routes": [
+        {
+          "DestinationCidrBlock": "10.0.0.0/16"
+        }
+      ]
+    }
+  ]
+}

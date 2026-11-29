@@ -1,0 +1,47 @@
+{
+  "StartAt": "Split input",
+  "TimeoutSeconds": 3600,
+  "States": {
+    "Split input": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:111122223333:function:split-input",
+      "Parameters": {
+        "bucket.$": "$.bucket_name",
+        "key.$": "$.input_file"
+      },
+      "ResultPath": "$.chunks",
+      "Next": "Fan out jobs"
+    },
+    "Fan out jobs": {
+      "Type": "Map",
+      "ItemsPath": "$.chunks",
+      "MaxConcurrency": 10,
+      "End": true,
+      "Parameters": {
+        "ChunkKey.$": "$$.Map.Item.Value",
+        "bucket_name.$": "$.bucket_name",
+        "output_folder.$": "$.output_folder"
+      },
+      "Iterator": {
+        "StartAt": "Submit job",
+        "States": {
+          "Submit job": {
+            "Type": "Task",
+            "Resource": "arn:aws:states:::batch:submitJob.sync",
+            "End": true,
+            "Parameters": {
+              "JobName": "grid-chunk",
+              "JobQueue": "arn:aws:batch:us-east-1:111122223333:job-queue/grid-queue",
+              "JobDefinition": "arn:aws:batch:us-east-1:111122223333:job-definition/grid-pricing:1",
+              "Parameters": {
+                "InputFile.$": "$.ChunkKey",
+                "BucketName.$": "$.bucket_name",
+                "OutputFolder.$": "$.output_folder"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

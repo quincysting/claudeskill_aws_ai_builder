@@ -1,0 +1,154 @@
+{
+  "Comment": "Train, deploy, then poll the endpoint until InService. The fixed version of resultpath_bug_pipeline.",
+  "StartAt": "Train",
+  "TimeoutSeconds": 7200,
+  "States": {
+    "Train": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::sagemaker:createTrainingJob.sync",
+      "Parameters": {
+        "TrainingJobName.$": "$.job_name",
+        "RoleArn": "arn:aws:iam::111122223333:role/ExampleSageMakerRole",
+        "AlgorithmSpecification": {
+          "TrainingImage": "111122223333.dkr.ecr.us-east-1.amazonaws.com/example-inference:latest",
+          "TrainingInputMode": "File"
+        },
+        "OutputDataConfig": {
+          "S3OutputPath": "s3://example-bucket/output"
+        },
+        "ResourceConfig": {
+          "InstanceCount": 1,
+          "InstanceType": "ml.g5.4xlarge",
+          "VolumeSizeInGB": 30
+        },
+        "StoppingCondition": {
+          "MaxRuntimeInSeconds": 3600
+        }
+      },
+      "ResultPath": "$.train",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "ThrottlingException",
+            "SageMaker.AmazonSageMakerException"
+          ],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 6,
+          "BackoffRate": 2
+        }
+      ],
+      "Next": "Create model"
+    },
+    "Create model": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::sagemaker:createModel",
+      "Parameters": {
+        "ModelName.$": "$.job_name",
+        "ExecutionRoleArn": "arn:aws:iam::111122223333:role/ExampleSageMakerRole",
+        "PrimaryContainer": {
+          "Image": "111122223333.dkr.ecr.us-east-1.amazonaws.com/example-inference:latest",
+          "ModelDataUrl.$": "$.train.ModelArtifacts.S3ModelArtifacts"
+        }
+      },
+      "ResultPath": "$.model",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "ThrottlingException",
+            "SageMaker.AmazonSageMakerException"
+          ],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 6,
+          "BackoffRate": 2
+        }
+      ],
+      "Next": "Create endpoint configuration"
+    },
+    "Create endpoint configuration": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::sagemaker:createEndpointConfig",
+      "Parameters": {
+        "EndpointConfigName.$": "$.job_name",
+        "ProductionVariants": [
+          {
+            "VariantName": "AllTraffic",
+            "ModelName.$": "$.job_name",
+            "InitialInstanceCount": 1,
+            "InstanceType": "ml.g4dn.2xlarge"
+          }
+        ]
+      },
+      "ResultPath": "$.config",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "ThrottlingException",
+            "SageMaker.AmazonSageMakerException"
+          ],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 6,
+          "BackoffRate": 2
+        }
+      ],
+      "Next": "Create endpoint"
+    },
+    "Create endpoint": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::sagemaker:createEndpoint",
+      "Parameters": {
+        "EndpointName.$": "$.job_name",
+        "EndpointConfigName.$": "$.job_name"
+      },
+      "ResultPath": "$.endpoint",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "ThrottlingException",
+            "SageMaker.AmazonSageMakerException"
+          ],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 6,
+          "BackoffRate": 2
+        }
+      ],
+      "Next": "Wait for endpoint"
+    },
+    "Wait for endpoint": {
+      "Type": "Wait",
+      "Seconds": 60,
+      "Next": "Describe endpoint"
+    },
+    "Describe endpoint": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::aws-sdk:sagemaker:describeEndpoint",
+      "Parameters": {
+        "EndpointName.$": "$.job_name"
+      },
+      "ResultPath": "$.status",
+      "Next": "Endpoint ready?"
+    },
+    "Endpoint ready?": {
+      "Type": "Choice",
+      "Default": "Wait for endpoint",
+      "Choices": [
+        {
+          "Variable": "$.status.EndpointStatus",
+          "StringEquals": "InService",
+          "Next": "Done"
+        },
+        {
+          "Variable": "$.status.EndpointStatus",
+          "StringEquals": "Failed",
+          "Next": "Deploy failed"
+        }
+      ]
+    },
+    "Deploy failed": {
+      "Type": "Fail",
+      "Error": "EndpointFailed"
+    },
+    "Done": {
+      "Type": "Succeed"
+    }
+  }
+}

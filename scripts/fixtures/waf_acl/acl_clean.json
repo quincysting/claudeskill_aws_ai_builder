@@ -1,0 +1,181 @@
+{
+  "WebACL": {
+    "Name": "example-acl",
+    "Id": "a1b2c3",
+    "DefaultAction": {
+      "Allow": {}
+    },
+    "Rules": [
+      {
+        "Name": "ipBlocklist",
+        "Priority": 0,
+        "Action": {
+          "Block": {}
+        },
+        "Statement": {
+          "IPSetReferenceStatement": {
+            "ARN": "arn:aws:wafv2:us-east-1:111122223333:global/ipset/blocklist/abc"
+          }
+        },
+        "VisibilityConfig": {
+          "SampledRequestsEnabled": true,
+          "CloudWatchMetricsEnabled": true,
+          "MetricName": "ipBlocklist"
+        }
+      },
+      {
+        "Name": "matchSQLi",
+        "Priority": 1,
+        "Action": {
+          "Block": {}
+        },
+        "Statement": {
+          "OrStatement": {
+            "Statements": [
+              {
+                "SqliMatchStatement": {
+                  "FieldToMatch": {
+                    "QueryString": {}
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "URL_DECODE"
+                    },
+                    {
+                      "Priority": 1,
+                      "Type": "HTML_ENTITY_DECODE"
+                    }
+                  ]
+                }
+              },
+              {
+                "SqliMatchStatement": {
+                  "FieldToMatch": {
+                    "Body": {
+                      "OversizeHandling": "MATCH"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "URL_DECODE"
+                    },
+                    {
+                      "Priority": 1,
+                      "Type": "HTML_ENTITY_DECODE"
+                    }
+                  ]
+                }
+              },
+              {
+                "SqliMatchStatement": {
+                  "FieldToMatch": {
+                    "SingleHeader": {
+                      "Name": "cookie"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "URL_DECODE"
+                    },
+                    {
+                      "Priority": 1,
+                      "Type": "HTML_ENTITY_DECODE"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "VisibilityConfig": {
+          "SampledRequestsEnabled": true,
+          "CloudWatchMetricsEnabled": true,
+          "MetricName": "matchSQLi"
+        }
+      },
+      {
+        "Name": "matchXSS",
+        "Priority": 2,
+        "Action": {
+          "Block": {}
+        },
+        "Statement": {
+          "OrStatement": {
+            "Statements": [
+              {
+                "XssMatchStatement": {
+                  "FieldToMatch": {
+                    "QueryString": {}
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "URL_DECODE"
+                    },
+                    {
+                      "Priority": 1,
+                      "Type": "HTML_ENTITY_DECODE"
+                    }
+                  ]
+                }
+              },
+              {
+                "XssMatchStatement": {
+                  "FieldToMatch": {
+                    "Body": {
+                      "OversizeHandling": "MATCH"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "URL_DECODE"
+                    },
+                    {
+                      "Priority": 1,
+                      "Type": "HTML_ENTITY_DECODE"
+                    }
+                  ]
+                }
+              },
+              {
+                "XssMatchStatement": {
+                  "FieldToMatch": {
+                    "SingleHeader": {
+                      "Name": "cookie"
+                    }
+                  },
+                  "TextTransformations": [
+                    {
+                      "Priority": 0,
+                      "Type": "URL_DECODE"
+                    },
+                    {
+                      "Priority": 1,
+                      "Type": "HTML_ENTITY_DECODE"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "VisibilityConfig": {
+          "SampledRequestsEnabled": true,
+          "CloudWatchMetricsEnabled": true,
+          "MetricName": "matchXSS"
+        }
+      }
+    ],
+    "VisibilityConfig": {
+      "SampledRequestsEnabled": true,
+      "CloudWatchMetricsEnabled": true,
+      "MetricName": "example-acl"
+    },
+    "ARN": "arn:aws:wafv2:us-east-1:111122223333:global/webacl/example-acl/a1b2c3"
+  },
+  "LockToken": "token"
+}

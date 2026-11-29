@@ -1,0 +1,18 @@
+{
+ "name": "VerifyCard",
+ "sampleUtterances": [
+  {
+   "utterance": "verify my card"
+  }
+ ],
+ "outputContexts": [
+  {
+   "name": "ctxVerified",
+   "turnsToLive": 20,
+   "timeToLiveInSeconds": 300
+  }
+ ],
+ "fulfillmentCodeHook": {
+  "enabled": true
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "PrincipalResourcePermissions": [
+  {
+   "Principal": {
+    "DataLakePrincipalIdentifier": "arn:aws:iam::111122223333:role/LakeImportRole"
+   },
+   "Resource": {
+    "Database": {
+     "Name": "finance-db"
+    }
+   },
+   "Permissions": [
+    "CREATE_TABLE"
+   ],
+   "PermissionsWithGrantOption": []
+  },
+  {
+   "Principal": {
+    "DataLakePrincipalIdentifier": "arn:aws:iam::111122223333:role/LakeAdmin"
+   },
+   "Resource": {
+    "Database": {
+     "Name": "finance-db"
+    }
+   },
+   "Permissions": [
+    "ALL",
+    "ALTER",
+    "CREATE_TABLE",
+    "DESCRIBE",
+    "DROP"
+   ],
+   "PermissionsWithGrantOption": []
+  },
+  {
+   "Principal": {
+    "DataLakePrincipalIdentifier": "arn:aws:iam::111122223333:role/Analysts"
+   },
+   "Resource": {
+    "TableWithColumns": {
+     "CatalogId": "111122223333",
+     "DatabaseName": "finance-db",
+     "Name": "loans",
+     "ColumnNames": [
+      "loantype",
+      "name",
+      "address",
+      "emailaddress",
+      "phonenumber",
+      "incomeamount"
+     ]
+    }
+   },
+   "Permissions": [
+    "SELECT"
+   ],
+   "PermissionsWithGrantOption": []
+  },
+  {
+   "Principal": {
+    "DataLakePrincipalIdentifier": "arn:aws:iam::111122223333:role/Managers"
+   },
+   "Resource": {
+    "TableWithColumns": {
+     "CatalogId": "111122223333",
+     "DatabaseName": "finance-db",
+     "Name": "loans",
+     "ColumnWildcard": {}
+    }
+   },
+   "Permissions": [
+    "SELECT"
+   ],
+   "PermissionsWithGrantOption": []
+  },
+  {
+   "Principal": {
+    "DataLakePrincipalIdentifier": "arn:aws:iam::111122223333:role/Director"
+   },
+   "Resource": {
+    "Table": {
+     "CatalogId": "111122223333",
+     "DatabaseName": "finance-db",
+     "Name": "loans"
+    }
+   },
+   "Permissions": [
+    "SELECT"
+   ],
+   "PermissionsWithGrantOption": [
+    "SELECT"
+   ]
+  },
+  {
+   "Principal": {
+    "DataLakePrincipalIdentifier": "arn:aws:iam::111122223333:role/Director"
+   },
+   "Resource": {
+    "TableWithColumns": {
+     "CatalogId": "111122223333",
+     "DatabaseName": "finance-db",
+     "Name": "deposits",
+     "ColumnWildcard": {}
+    }
+   },
+   "Permissions": [
+    "SELECT"
+   ],
+   "PermissionsWithGrantOption": [
+    "SELECT"
+   ]
+  },
+  {
+   "Principal": {
+    "DataLakePrincipalIdentifier": "arn:aws:iam::111122223333:role/Analysts"
+   },
+   "Resource": {
+    "TableWithColumns": {
+     "CatalogId": "111122223333",
+     "DatabaseName": "finance-db",
+     "Name": "loans",
+     "ColumnNames": [
+      "accountnum"
+     ]
+    }
+   },
+   "Permissions": [
+    "SELECT"
+   ],
+   "PermissionsWithGrantOption": []
+  }
+ ]
+}

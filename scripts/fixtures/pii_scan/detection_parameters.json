@@ -1,0 +1,10 @@
+{
+  "USA_SSN": [
+    {
+      "action": "REDACT",
+      "actionOptions": {
+        "redactText": "XXX-XX-XXXX"
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+# Two services on one ALB: one Ingress per service, merged by group.name.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: orders-app, namespace: shop}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: orders-app}}
+  template:
+    metadata: {labels: {app: orders-app}}
+    spec:
+      containers:
+      - name: orders
+        image: 111122223333.dkr.ecr.us-east-1.amazonaws.com/orders@sha256:0b3a8f1c2d4e5f60718293a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4
+        ports: [{containerPort: 8080}]
+        resources: {requests: {cpu: 100m, memory: 64Mi}, limits: {cpu: 200m, memory: 128Mi}}
+        readinessProbe: {httpGet: {path: /orders/health, port: 8080}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: orders, namespace: shop}
+spec:
+  selector: {app: orders-app}
+  ports: [{port: 80, targetPort: 8080}]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: orders
+  namespace: shop
+  annotations:
+    alb.ingress.kubernetes.io/group.name: shop
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-east-1:111122223333:certificate/example
+spec:
+  ingressClassName: alb
+  rules:
+  - http:
+      paths:
+      - {path: /orders, pathType: Prefix, backend: {service: {name: orders, port: {number: 80}}}}

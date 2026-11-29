@@ -1,0 +1,32 @@
+{
+  "invocationId": "a1b2c3d4-0000-4000-8000-0123456789ab",
+  "deliveryStreamArn": "arn:aws:firehose:us-east-1:111122223333:deliverystream/example-stream",
+  "region": "us-east-1",
+  "records": [
+    {
+      "recordId": "rec-1",
+      "approximateArrivalTimestamp": 1795950900000,
+      "data": "eyJvcmRlcl9pZCI6ICJvLTEiLCAidHMiOiAiMjAyNi0xMS0yOVQxMDoxNTowMFoifQ=="
+    },
+    {
+      "recordId": "rec-2",
+      "approximateArrivalTimestamp": 1795950900000,
+      "data": "eyJvcmRlcl9pZCI6ICJvLTIiLCAidHMiOiAiMjAyNi0xMS0zMFQwMTozMDowMCswMjowMCJ9"
+    },
+    {
+      "recordId": "rec-3",
+      "approximateArrivalTimestamp": 1795950900000,
+      "data": "!!not-base64"
+    },
+    {
+      "recordId": "rec-4",
+      "approximateArrivalTimestamp": 1795950900000,
+      "data": "WzEsIDJd"
+    },
+    {
+      "recordId": "rec-5",
+      "approximateArrivalTimestamp": 1795950900000,
+      "data": "eyJvcmRlcl9pZCI6ICJvLTUiLCAidHMiOiAiMjAyNi0xMS0yOVQxMDoxNTowMCJ9"
+    }
+  ]
+}

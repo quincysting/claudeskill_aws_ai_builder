@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "rule-type": "selection",
+      "rule-id": "1",
+      "rule-name": "include-loans-all",
+      "object-locator": {
+        "schema-name": "loans",
+        "table-name": "%"
+      },
+      "rule-action": "include",
+      "filters": []
+    },
+    {
+      "rule-type": "selection",
+      "rule-id": "2",
+      "rule-name": "exclude-mysql-all",
+      "object-locator": {
+        "schema-name": "mysql",
+        "table-name": "%"
+      },
+      "rule-action": "exclude",
+      "filters": []
+    },
+    {
+      "rule-type": "selection",
+      "rule-id": "3",
+      "rule-name": "exclude-performance_schema-all",
+      "object-locator": {
+        "schema-name": "performance_schema",
+        "table-name": "%"
+      },
+      "rule-action": "exclude",
+      "filters": []
+    },
+    {
+      "rule-type": "selection",
+      "rule-id": "4",
+      "rule-name": "exclude-sys-all",
+      "object-locator": {
+        "schema-name": "sys",
+        "table-name": "%"
+      },
+      "rule-action": "exclude",
+      "filters": []
+    },
+    {
+      "rule-type": "selection",
+      "rule-id": "5",
+      "rule-name": "exclude-information_schema-all",
+      "object-locator": {
+        "schema-name": "information_schema",
+        "table-name": "%"
+      },
+      "rule-action": "exclude",
+      "filters": []
+    },
+    {
+      "rule-type": "transformation",
+      "rule-id": "6",
+      "rule-name": "add-dms_change_seq-loans-all",
+      "rule-target": "column",
+      "object-locator": {
+        "schema-name": "loans",
+        "table-name": "%"
+      },
+      "rule-action": "add-column",
+      "value": "dms_change_seq",
+      "expression": "$AR_H_CHANGE_SEQ",
+      "data-type": {
+        "type": "string",
+        "length": 50
+      }
+    }
+  ]
+}

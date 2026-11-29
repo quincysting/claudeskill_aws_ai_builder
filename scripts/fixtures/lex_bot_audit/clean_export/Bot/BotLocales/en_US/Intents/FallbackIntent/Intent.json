@@ -1,0 +1,4 @@
+{
+ "name": "FallbackIntent",
+ "parentIntentSignature": "AMAZON.FallbackIntent"
+}

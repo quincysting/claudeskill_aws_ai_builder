@@ -1,0 +1,28 @@
+{
+ "Items": [
+  {
+   "CustomerId": {
+    "S": "0"
+   },
+   "recommended": {
+    "L": [
+     {
+      "S": "Product E"
+     }
+    ]
+   }
+  },
+  {
+   "CustomerId": {
+    "S": "1"
+   },
+   "recommended": {
+    "L": [
+     {
+      "N": "3"
+     }
+    ]
+   }
+  }
+ ]
+}

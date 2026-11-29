@@ -1,0 +1,5 @@
+{
+  "registryId": "111122223333",
+  "repositoryName": "example-repo",
+  "policyText": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"AllowSageMakerPull\", \"Effect\": \"Allow\", \"Principal\": {\"Service\": \"sagemaker.amazonaws.com\"}, \"Action\": [\"ecr:BatchGetImage\", \"ecr:GetDownloadUrlForLayer\", \"ecr:BatchCheckLayerAvailability\"]}]}"
+}

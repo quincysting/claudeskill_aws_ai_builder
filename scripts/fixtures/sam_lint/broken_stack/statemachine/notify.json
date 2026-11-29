@@ -1,0 +1,29 @@
+{
+  "Comment": "Score a notice, hold low scores for review, send the rest",
+  "StartAt": "Score",
+  "States": {
+    "Score": {
+      "Type": "Task",
+      "Resource": "${ScoreFunctionArn}",
+      "Next": "IsValidNotice"
+    },
+    "IsValidNotice": {
+      "Type": "Choice",
+      "Choices": [
+        {"Variable": "$.neutral_score", "NumericLessThan": 0.9, "Next": "Notify reviewer"}
+      ],
+      "Default": "Send"
+    },
+    "Notify reviewer": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::sns:publish",
+      "Parameters": {"TopicArn": "${ReviewTopicArn}", "Message.$": "$.text"},
+      "End": true
+    },
+    "Send": {
+      "Type": "Task",
+      "Resource": "${SendFunctionArn}",
+      "End": true
+    }
+  }
+}

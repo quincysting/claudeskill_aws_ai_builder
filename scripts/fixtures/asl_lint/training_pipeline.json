@@ -1,0 +1,135 @@
+{
+  "StartAt": "Create training job",
+  "States": {
+    "Create training job": {
+      "Parameters": {
+        "FunctionName": "create_notebook_function",
+        "Payload": {
+          "notebook_name": "example-notebook"
+        }
+      },
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Type": "Task",
+      "Next": "Wait for training job"
+    },
+    "Wait for training job": {
+      "Seconds": 150,
+      "Type": "Wait",
+      "Next": "Get training job status"
+    },
+    "Get training job status": {
+      "Parameters": {
+        "FunctionName": "get_notebook_status_function",
+        "Payload": {
+          "notebook_name": "example-notebook"
+        }
+      },
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Type": "Task",
+      "Next": "Response to training job status"
+    },
+    "Response to training job status": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.Payload.trainningstatus",
+          "StringEquals": "Failed",
+          "Next": "Training failed"
+        },
+        {
+          "Variable": "$.Payload.trainningstatus",
+          "StringEquals": "Stopped",
+          "Next": "Training failed"
+        },
+        {
+          "Variable": "$.Payload.trainningstatus",
+          "StringEquals": "NotAvailable",
+          "Next": "Training failed"
+        },
+        {
+          "Not": {
+            "Variable": "$.Payload.trainningstatus",
+            "StringEquals": "InService"
+          },
+          "Next": "Wait for training job"
+        }
+      ],
+      "Default": "Create model"
+    },
+    "Create model": {
+      "Parameters": {
+        "ExecutionRoleArn": "arn:aws:iam::111122223333:role/ExampleSageMakerRole",
+        "ModelName": "example-model",
+        "PrimaryContainer": {
+          "Environment": {},
+          "Image": "111122223333.dkr.ecr.us-east-1.amazonaws.com/example-inference:latest",
+          "ModelDataUrl": "s3://example-bucket/output/model.tar.gz"
+        }
+      },
+      "Resource": "arn:aws:states:::sagemaker:createModel",
+      "Type": "Task",
+      "Next": "Create endpoint configuration",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "ThrottlingException",
+            "SageMaker.AmazonSageMakerException"
+          ],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 60,
+          "BackoffRate": 1.25
+        }
+      ]
+    },
+    "Create endpoint configuration": {
+      "Resource": "arn:aws:states:::sagemaker:createEndpointConfig",
+      "Parameters": {
+        "EndpointConfigName": "example-model",
+        "ProductionVariants": [
+          {
+            "InitialInstanceCount": 1,
+            "InstanceType": "ml.g4dn.2xlarge",
+            "ModelName": "example-model",
+            "VariantName": "AllTraffic"
+          }
+        ]
+      },
+      "Type": "Task",
+      "Next": "Create endpoint",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "ThrottlingException",
+            "SageMaker.AmazonSageMakerException"
+          ],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 60,
+          "BackoffRate": 1.25
+        }
+      ]
+    },
+    "Create endpoint": {
+      "Resource": "arn:aws:states:::sagemaker:createEndpoint",
+      "Parameters": {
+        "EndpointConfigName": "example-model",
+        "EndpointName": "endpoint-example-model"
+      },
+      "Type": "Task",
+      "End": true,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "ThrottlingException",
+            "SageMaker.AmazonSageMakerException"
+          ],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 60,
+          "BackoffRate": 1.25
+        }
+      ]
+    },
+    "Training failed": {
+      "Type": "Fail"
+    }
+  }
+}

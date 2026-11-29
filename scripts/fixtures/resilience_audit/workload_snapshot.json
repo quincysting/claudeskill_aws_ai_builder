@@ -1,0 +1,81 @@
+{
+  "AutoScalingGroups": [
+    {
+      "AutoScalingGroupName": "app-asg",
+      "MinSize": 2,
+      "MaxSize": 2,
+      "DesiredCapacity": 2,
+      "AvailabilityZones": ["us-east-1a", "us-east-1b"],
+      "VPCZoneIdentifier": "subnet-0aaa,subnet-0bbb",
+      "TargetGroupARNs": ["arn:aws:elasticloadbalancing:us-east-1:111122223333:targetgroup/app-tg/0123456789abcdef"],
+      "HealthCheckType": "EC2",
+      "HealthCheckGracePeriod": 300
+    }
+  ],
+  "LoadBalancers": [
+    {
+      "LoadBalancerName": "app-alb",
+      "LoadBalancerArn": "arn:aws:elasticloadbalancing:us-east-1:111122223333:loadbalancer/app/app-alb/0123456789abcdef",
+      "Type": "application",
+      "Scheme": "internet-facing",
+      "AvailabilityZones": [
+        {"ZoneName": "us-east-1a", "SubnetId": "subnet-0aaa"},
+        {"ZoneName": "us-east-1b", "SubnetId": "subnet-0bbb"}
+      ]
+    }
+  ],
+  "DBClusters": [
+    {
+      "DBClusterIdentifier": "app-db",
+      "Engine": "aurora-mysql",
+      "MultiAZ": true,
+      "DBClusterMembers": [
+        {"DBInstanceIdentifier": "app-db-writer", "IsClusterWriter": true, "PromotionTier": 1},
+        {"DBInstanceIdentifier": "app-db-reader", "IsClusterWriter": false, "PromotionTier": 0}
+      ]
+    }
+  ],
+  "DBInstances": [
+    {"DBInstanceIdentifier": "app-db-writer", "DBClusterIdentifier": "app-db", "AvailabilityZone": "us-east-1b"},
+    {"DBInstanceIdentifier": "app-db-reader", "DBClusterIdentifier": "app-db", "AvailabilityZone": "us-east-1a"}
+  ],
+  "BackupVaults": [
+    {"BackupVaultName": "app-backup-vault", "Locked": false}
+  ],
+  "BackupPlans": [
+    {
+      "BackupPlanId": "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+      "BackupPlan": {
+        "BackupPlanName": "app-backup-plan",
+        "Rules": [
+          {
+            "RuleName": "app-backup-rule",
+            "TargetBackupVaultName": "app-backup-vault",
+            "ScheduleExpression": "cron(30 0/12 ? * * *)",
+            "ScheduleExpressionTimezone": "Australia/Sydney",
+            "StartWindowMinutes": 480,
+            "CompletionWindowMinutes": 10080,
+            "Lifecycle": {"DeleteAfterDays": 35}
+          }
+        ]
+      },
+      "Selections": [
+        {
+          "SelectionName": "app-resources",
+          "IamRoleArn": "arn:aws:iam::111122223333:role/backup-role",
+          "Resources": [
+            "arn:aws:rds:us-east-1:111122223333:cluster:app-db",
+            "arn:aws:ec2:*:*:instance/*",
+            "arn:aws:s3:::image-bucket-example"
+          ]
+        },
+        {
+          "SelectionName": "resource-bucket-assignment",
+          "IamRoleArn": "arn:aws:iam::111122223333:role/backup-role",
+          "Resources": ["arn:aws:s3:::resource-bucket-example"]
+        }
+      ]
+    }
+  ],
+  "S3Versioning": {"image-bucket-example": "Enabled", "resource-bucket-example": "Enabled"}
+}

@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "example-audio-in": [
+      {"id": "start_transcription", "target": "transcribe", "suffix": ".mp3", "events": ["s3:ObjectCreated:*"]}
+    ],
+    "example-text-out": [
+      {"id": "analyse_transcript", "target": "analyse", "prefix": "transcripts/", "suffix": ".json", "events": ["s3:ObjectCreated:*"]},
+      {"id": "start_crawler", "target": "crawl", "prefix": "analysis/", "suffix": ".json", "events": ["s3:ObjectCreated:*"]}
+    ]
+  },
+  "writes": {
+    "transcribe": [["example-text-out", "transcripts/call-0001.json"]],
+    "analyse": [["example-text-out", "analysis/call-0001.json"]],
+    "crawl": []
+  }
+}

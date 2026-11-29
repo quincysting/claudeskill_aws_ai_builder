@@ -1,0 +1,8 @@
+{
+  "WebACLs": [
+    {
+      "Name": "example-acl",
+      "Id": "a1b2c3"
+    }
+  ]
+}

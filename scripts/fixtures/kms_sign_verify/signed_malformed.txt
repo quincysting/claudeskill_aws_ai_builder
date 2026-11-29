@@ -1,0 +1,1 @@
+<payment id="1001"><fee>.5</fee><amount>38.95</amount><currency>USD</currency></payment>.

@@ -1,0 +1,122 @@
+{
+ "ExpenseDocuments": [
+  {
+   "SummaryFields": [
+    {
+     "Type": {
+      "Text": "VENDOR_NAME",
+      "Confidence": 99.0
+     },
+     "ValueDetection": {
+      "Text": "Example Cafe",
+      "Confidence": 99.0
+     }
+    },
+    {
+     "Type": {
+      "Text": "SUBTOTAL",
+      "Confidence": 99.0
+     },
+     "ValueDetection": {
+      "Text": "$40.00",
+      "Confidence": 99.0
+     }
+    },
+    {
+     "Type": {
+      "Text": "TAX",
+      "Confidence": 99.0
+     },
+     "ValueDetection": {
+      "Text": "$4.00",
+      "Confidence": 99.0
+     }
+    },
+    {
+     "Type": {
+      "Text": "GRATUITY",
+      "Confidence": 99.0
+     },
+     "ValueDetection": {
+      "Text": "$6.00",
+      "Confidence": 99.0
+     }
+    },
+    {
+     "Type": {
+      "Text": "DISCOUNT",
+      "Confidence": 99.0
+     },
+     "ValueDetection": {
+      "Text": "-$5.00",
+      "Confidence": 99.0
+     }
+    },
+    {
+     "Type": {
+      "Text": "TOTAL",
+      "Confidence": 99.0
+     },
+     "ValueDetection": {
+      "Text": "$45.00",
+      "Confidence": 99.0
+     }
+    }
+   ],
+   "LineItemGroups": [
+    {
+     "LineItems": [
+      {
+       "LineItemExpenseFields": [
+        {
+         "Type": {
+          "Text": "ITEM",
+          "Confidence": 99.0
+         },
+         "ValueDetection": {
+          "Text": "Lunch set",
+          "Confidence": 99.0
+         }
+        },
+        {
+         "Type": {
+          "Text": "PRICE",
+          "Confidence": 99.0
+         },
+         "ValueDetection": {
+          "Text": "$32.50",
+          "Confidence": 99.0
+         }
+        }
+       ]
+      },
+      {
+       "LineItemExpenseFields": [
+        {
+         "Type": {
+          "Text": "ITEM",
+          "Confidence": 99.0
+         },
+         "ValueDetection": {
+          "Text": "Coffee",
+          "Confidence": 99.0
+         }
+        },
+        {
+         "Type": {
+          "Text": "PRICE",
+          "Confidence": 99.0
+         },
+         "ValueDetection": {
+          "Text": "$7.50",
+          "Confidence": 99.0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

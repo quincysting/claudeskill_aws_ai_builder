@@ -1,0 +1,132 @@
+{
+  "StartAt": "Train",
+  "States": {
+    "Train": {
+      "ResultPath": "$.train_step_result",
+      "Resource": "arn:aws:states:::sagemaker:createTrainingJob.sync",
+      "Parameters": {
+        "AlgorithmSpecification": {
+          "TrainingImage": "111122223333.dkr.ecr.us-east-1.amazonaws.com/example-inference:latest",
+          "TrainingInputMode": "File"
+        },
+        "OutputDataConfig": {
+          "S3OutputPath": "s3://example-bucket/output"
+        },
+        "StoppingCondition": {
+          "MaxRuntimeInSeconds": 300
+        },
+        "ResourceConfig": {
+          "VolumeSizeInGB": 30,
+          "InstanceCount": 1,
+          "InstanceType": "ml.g5.4xlarge"
+        },
+        "RoleArn": "arn:aws:iam::111122223333:role/ExampleSageMakerRole",
+        "InputDataConfig": [
+          {
+            "DataSource": {
+              "S3DataSource": {
+                "S3DataType": "S3Prefix",
+                "S3Uri": "s3://example-bucket/train/faq.csv",
+                "S3DataDistributionType": "FullyReplicated"
+              }
+            },
+            "ContentType": "csv",
+            "ChannelName": "training"
+          }
+        ],
+        "TrainingJobName": "example-training-job",
+        "DebugHookConfig": {
+          "S3OutputPath": "s3://example-bucket/output"
+        }
+      },
+      "Type": "Task",
+      "Next": "Create model",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "ThrottlingException",
+            "SageMaker.AmazonSageMakerException"
+          ],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 60,
+          "BackoffRate": 1.25
+        }
+      ]
+    },
+    "Create model": {
+      "ResultPath": "$.create_step_result",
+      "Parameters": {
+        "ExecutionRoleArn": "arn:aws:iam::111122223333:role/ExampleSageMakerRole",
+        "ModelName": "example-model",
+        "PrimaryContainer": {
+          "Environment": {},
+          "Image": "111122223333.dkr.ecr.us-east-1.amazonaws.com/example-inference:latest",
+          "ModelDataUrl.$": "$['ModelArtifacts']['S3ModelArtifacts']"
+        }
+      },
+      "Resource": "arn:aws:states:::sagemaker:createModel",
+      "Type": "Task",
+      "Next": "Create endpoint configuration",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "ThrottlingException",
+            "SageMaker.AmazonSageMakerException"
+          ],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 60,
+          "BackoffRate": 1.25
+        }
+      ]
+    },
+    "Create endpoint configuration": {
+      "ResultPath": "$.endpoint_config_step_result",
+      "Resource": "arn:aws:states:::sagemaker:createEndpointConfig",
+      "Parameters": {
+        "EndpointConfigName": "example-model",
+        "ProductionVariants": [
+          {
+            "InitialInstanceCount": 1,
+            "InstanceType": "ml.g4dn.2xlarge",
+            "ModelName": "example-model",
+            "VariantName": "AllTraffic"
+          }
+        ]
+      },
+      "Type": "Task",
+      "Next": "Create endpoint",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "ThrottlingException",
+            "SageMaker.AmazonSageMakerException"
+          ],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 60,
+          "BackoffRate": 1.25
+        }
+      ]
+    },
+    "Create endpoint": {
+      "ResultPath": "$.endpoint_step_result",
+      "Resource": "arn:aws:states:::sagemaker:createEndpoint",
+      "Parameters": {
+        "EndpointConfigName": "example-model",
+        "EndpointName": "example-endpoint"
+      },
+      "Type": "Task",
+      "End": true,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "ThrottlingException",
+            "SageMaker.AmazonSageMakerException"
+          ],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 60,
+          "BackoffRate": 1.25
+        }
+      ]
+    }
+  }
+}

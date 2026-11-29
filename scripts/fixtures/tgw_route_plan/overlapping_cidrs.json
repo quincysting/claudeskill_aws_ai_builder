@@ -1,0 +1,2 @@
+{"vpcs": [{"name": "edge", "cidr": "10.0.0.0/16", "route_tables": ["rtb-0edge1"]},
+          {"name": "apps", "cidr": "10.0.128.0/17", "route_tables": ["rtb-0apps1"]}]}

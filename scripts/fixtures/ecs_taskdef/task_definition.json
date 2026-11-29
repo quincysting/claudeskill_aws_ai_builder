@@ -1,0 +1,56 @@
+{
+  "taskDefinition": {
+    "taskDefinitionArn": "arn:aws:ecs:us-east-1:111122223333:task-definition/web-app:3",
+    "family": "web-app",
+    "revision": 3,
+    "status": "ACTIVE",
+    "taskRoleArn": "arn:aws:iam::111122223333:role/ecs-role",
+    "executionRoleArn": "arn:aws:iam::111122223333:role/ecs-role",
+    "networkMode": "awsvpc",
+    "requiresCompatibilities": [
+      "FARGATE"
+    ],
+    "cpu": "512",
+    "memory": "1024",
+    "compatibilities": [
+      "EC2",
+      "FARGATE"
+    ],
+    "requiresAttributes": [
+      {
+        "name": "com.amazonaws.ecs.capability.logging-driver.awslogs"
+      }
+    ],
+    "registeredAt": "2026-01-01T00:00:00Z",
+    "registeredBy": "arn:aws:sts::111122223333:assumed-role/x/y",
+    "containerDefinitions": [
+      {
+        "name": "web",
+        "image": "111122223333.dkr.ecr.us-east-1.amazonaws.com/web-app:latest",
+        "portMappings": [
+          {
+            "containerPort": 5000
+          }
+        ],
+        "environment": [
+          {
+            "name": "DB_BACKEND",
+            "value": "dynamodb"
+          }
+        ],
+        "logConfiguration": {
+          "logDriver": "awslogs",
+          "options": {
+            "awslogs-group": "/ecs/web-app"
+          }
+        }
+      }
+    ]
+  },
+  "tags": [
+    {
+      "key": "app",
+      "value": "web"
+    }
+  ]
+}

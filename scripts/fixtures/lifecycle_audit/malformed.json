@@ -1,0 +1,9 @@
+{
+  "Rules": [
+    {
+      "ID": "m",
+      "Status": "Enabled",
+      "Filter": "everything"
+    }
+  ]
+}

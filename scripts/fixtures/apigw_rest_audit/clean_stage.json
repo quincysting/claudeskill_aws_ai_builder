@@ -1,0 +1,8 @@
+{
+  "deploymentId": "dep0example",
+  "stageName": "prod",
+  "tracingEnabled": true,
+  "webAclArn": "arn:aws:wafv2:us-east-1:111122223333:regional/webacl/example-acl/abcd1234-ab12-cd34-ef56-abcdefabcdef",
+  "accessLogSettings": {"destinationArn": "arn:aws:logs:us-east-1:111122223333:log-group:example-access-logs", "format": "$context.requestId"},
+  "methodSettings": {"*/*": {"throttlingRateLimit": 100.0, "throttlingBurstLimit": 50, "dataTraceEnabled": false}}
+}
