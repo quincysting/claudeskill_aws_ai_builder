@@ -99,7 +99,7 @@ python -m pytest scripts
 - The tests make no calls to AWS. They run at three levels:
   - unit tests with fake AWS clients;
   - end-to-end tests that run each script's command line on sample inputs and check the exit code and output;
-  - AWS calls run against moto's local emulation, for the services moto supports.
+  - moto tests that run the AWS calls against moto's local emulation, for the services moto supports.
 - `test_skill_integrity.py` checks the skill itself: every script is documented and tested, every reference is listed, every CLI starts, and the docs hold no account IDs or local paths. To also check for terms you keep private, list them in a git-ignored `.private-terms` file (see the test's docstring).
 - Some tests use botocore, PyJWT, cryptography, moto, numpy, pandas, PyYAML, opentelemetry-sdk or mcp when they're installed, and skip without them.
 - On 2026-11-29 there were 1,194 tests: 1,193 passed and 1 was skipped, because the installed botocore predates managed knowledge bases.
@@ -107,8 +107,7 @@ python -m pytest scripts
 ## How far it's checked
 
 - The facts in the references were checked against the AWS docs. Where the docs don't confirm something seen in practice, the text says "observed in testing".
-- Every script is tested against fakes and through its command line. Where moto supports the service, the AWS calls also run against moto.
-- Bedrock runtime and AgentCore calls have no moto emulation, so those paths are tested with fakes only.
+- Every script is tested with fakes and through its command line, and against moto where moto supports the service. Moto doesn't emulate Bedrock runtime or AgentCore, so those calls are tested with fakes only.
 - `kb_rag.py` and `asl_lint.py` were also run against real AWS resources. The other scripts' AWS calls haven't been run against a real account, so try them on a test account first.
 
 ## License
