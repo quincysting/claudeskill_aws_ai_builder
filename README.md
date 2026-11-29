@@ -26,12 +26,67 @@ git clone https://github.com/quincysting/claudeskill_aws_ai_builder ~/.claude/sk
 
 Claude Code loads the skill when a task matches the description in `SKILL.md`, or when you ask for it by name.
 
-## What's inside
+## Codebase at a glance
 
-- `SKILL.md`: ten rules, the build and review workflows, a debug-by-symptom table, and where to find each script and reference
-- `references/`: 19 files: 16 topic references, the review checklist, the scripts index and a guide to restricted or short-lived accounts
-- `scripts/`: 39 Python checks and helpers, each with its tests and sample inputs under `scripts/fixtures/`
-- `docs/`: the overview diagram (`overview.html` is the editable source, `overview.png` the export)
+```
+aws-ai-builder/
+|-- SKILL.md                        Claude reads this first: 10 rules, build and review
+|                                   workflows, a debug-by-symptom table, and where each
+|                                   script and reference lives
+|-- references/                     loaded only when a task needs them (19 files)
+|   |-- models-and-prompts.md             |-- serverless-apps.md
+|   |-- guardrails.md                     |-- network-and-iam.md
+|   |-- rag-and-vectors.md                |-- security-and-compliance.md
+|   |-- agents-and-tools.md               |-- data-for-agents.md
+|   |-- agent-security-and-identity.md    |-- data-platform.md
+|   |-- agent-evals-and-observability.md  |-- containers-and-compute.md
+|   |-- ai-services.md                    |-- resilience-and-operations.md
+|   |-- training-and-pipelines.md         |-- financial-services.md
+|   |-- review-checklist.md         204 checks in 19 sections
+|   |-- scripts.md                  what each script does and was tested against
+|   `-- sandbox-accounts.md         working in a restricted or short-lived account
+|-- scripts/                        39 Python audits and helpers, one tool per file
+|   |-- <tool>.py                   standard library first; boto3 only when it calls AWS
+|   |-- test_<tool>.py              unit, CLI end-to-end and moto tests
+|   |-- test_e2e_original_*.py      end-to-end tests for the first 14 scripts
+|   |-- test_skill_integrity.py     checks the skill itself: listings, CLIs, no IDs
+|   `-- fixtures/<tool>/            sample inputs the end-to-end tests run on
+|-- docs/                           overview diagram: overview.html (source) and .png
+|-- LICENSE                         MIT
+`-- README.md
+```
+
+How a task moves through it:
+
+```
+  your task --> SKILL.md --+--> references/<topic>.md --> rules, snippets, doc sources
+  (build,       (rules,    |
+   review,       router)   +--> scripts/<tool>.py --------> exit 0  checks pass
+   debug)                  |      (audit a config,          exit 1  findings
+                           |       export or template)      exit 2  bad input or AWS error
+                           |
+                           +--> references/review-checklist.md --> review report
+```
+
+Scripts by domain:
+
+```
+models and agents   kb_rag  rrf_fusion  guardrail_checks  summarize_api  dynamodb_state
+                    cypher_guard  jwt_authorizer  obo_exchange  policy_smoke_test
+                    genai_telemetry  create_custom_evaluator
+AI services and ML  lex_bot_audit  textract_expense_rows  textract_form_consumer
+                    reco_data_audit  forecast_eval  sagemaker_preflight
+APIs and front end  apigw_rest_audit  sam_lint  cf_behavior_check  s3_event_wiring
+                    presignup_allowlist  ddb_item_check  asl_lint
+security            kms_sign_verify  waf_acl  lifecycle_audit  pii_scan
+data platform       lf_permission_plan  msk_config_lint  dms_lake_config
+                    firehose_ingest  firehose_transform
+containers and ops  k8s_manifest_lint  ecs_taskdef  sfn_batch_fanout_check
+                    resilience_audit
+networking          tgw_route_plan  secure_sm_catalog
+```
+
+Each script prints its usage with `python scripts/<tool>.py --help`, except five libraries and Lambda handlers (`dynamodb_state`, `firehose_transform`, `genai_telemetry`, `jwt_authorizer`, `obo_exchange`) that you import or deploy.
 
 ## Tests
 
